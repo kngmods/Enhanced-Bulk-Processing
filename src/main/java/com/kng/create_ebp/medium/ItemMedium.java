@@ -30,7 +30,13 @@ public class ItemMedium implements ICatalystMedium {
         return fuelLeft > 0 || hasFuelItem();
     }
 
-    public boolean hasAtLeast(float amount) { return fuelLeft >= amount; }
+    @Override
+    public boolean hasAtLeast(float amount) {
+        int items = 0;
+        for (int i = 0; i < fuelItemHandler.getSlots(); i++)
+            items += fuelItemHandler.getStackInSlot(i).getCount();
+        return fuelLeft + items * unitsPerItem >= amount;
+    }
 
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.putFloat("Fuel", fuelLeft);
@@ -44,28 +50,28 @@ public class ItemMedium implements ICatalystMedium {
 
 
     public boolean consume(float amount) {
-        boolean consumed = false;
-        if (amount <= fuelLeft) {
-            fuelLeft -= amount;
-            consumed = true;
-        } else {
-            boolean itemTaken = takeOneItem();
-            if (itemTaken) {
-                fuelLeft -= amount;
-                consumed = true;
-            } else {
-                fuelLeft = 0.0f;
+        float remaining = amount;
+
+        while (remaining > 0f) {
+            if (fuelLeft <= 0f && !takeOneItem()) {
+                fuelLeft = 0f;
+                notifyIfChanged(false);
+                return false;
             }
+            float used = Math.min(fuelLeft, remaining);
+            fuelLeft -= used;
+            remaining -= used;
         }
-        notifyIfChanged(consumed);
-        return consumed;
+
+        notifyIfChanged(true);
+        return true;
     }
 
     private boolean takeOneItem() {
         for (int i = 0; i < fuelItemHandler.getSlots(); i++) {
             ItemStack stack = fuelItemHandler.getStackInSlot(i);
             if (!stack.isEmpty()) {
-                stack.shrink(1);          // bezpośrednio, bo extractItem jest zablokowany dla rur
+                stack.shrink(1);
                 fuelItemHandler.onContentsChanged(i);
                 fuelLeft += unitsPerItem;
                 return true;
