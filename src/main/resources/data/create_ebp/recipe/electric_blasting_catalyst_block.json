@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:iron_bars"
+    },
+    "L": {
+      "item": "create:andesite_alloy"
+    },
+    "H": {
+      "item": "create_ebp:hardened_netherrax_heater"
+    }
+  },
+  "pattern": [
+    "LAL",
+    "AHA",
+    "LAL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_ebp:electric_blasting_catalyst_block"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:iron_bars"
+    },
+    "L": {
+      "item": "create:brass_sheet"
+    },
+    "H": {
+      "item": "minecraft:flint_and_steel"
+    }
+  },
+  "pattern": [
+    "LAL",
+    "AHA",
+    "LAL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_ebp:powered_smoking_catalyst_block"
+  }
+}

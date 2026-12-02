@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.kng.create_ebp.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractArrowMixin",
+    "AirCurrentMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

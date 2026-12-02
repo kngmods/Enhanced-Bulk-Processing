@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_ebp:block/powered_haunting_catalyst_block/block"
+    }
+  }
+}

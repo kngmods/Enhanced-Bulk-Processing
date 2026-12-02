@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "create_ebp:fluid/haunting_oil_still"
+    },
+    {
+      "type": "single",
+      "resource": "create_ebp:fluid/haunting_oil_flow"
+    }
+  ]
+}

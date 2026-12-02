@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "create_ebp:hardened_netherrax_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_ebp:hardened_netherrax_sheet"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "create_ebp:powered_blasting_catalyst_block",
+    "create_ebp:powered_washing_catalyst_block",
+    "create_ebp:powered_smoking_catalyst_block",
+    "create_ebp:powered_haunting_catalyst_block",
+    "create_ebp:electric_blasting_catalyst_block",
+    "create_ebp:electric_smoking_catalyst_block"
+  ]
+}

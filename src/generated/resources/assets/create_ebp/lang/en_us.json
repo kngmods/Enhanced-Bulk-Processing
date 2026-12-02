@@ -1,0 +1,19 @@
+{
+  "block.create_ebp.electric_blasting_catalyst_block": "Electric Blasting Catalyst Block",
+  "block.create_ebp.electric_smoking_catalyst_block": "Electric Smoking Catalyst Block",
+  "block.create_ebp.haunting_oil": "Haunting Oil",
+  "block.create_ebp.powered_blasting_catalyst_block": "Powered Blasting Catalyst Block",
+  "block.create_ebp.powered_haunting_catalyst_block": "Powered Haunting Catalyst Block",
+  "block.create_ebp.powered_smoking_catalyst_block": "Powered Smoking Catalyst Block",
+  "block.create_ebp.powered_washing_catalyst_block": "Powered Washing Catalyst Block",
+  "fluid.create_ebp.haunting_oil": "Haunting Oil",
+  "item.create_ebp.hardened_netherrax_heater": "Hardened Netherrax Heater",
+  "item.create_ebp.hardened_netherrax_ingot": "Hardened Netherrax Ingot",
+  "item.create_ebp.hardened_netherrax_sheet": "Hardened Netherrax Sheet",
+  "item.create_ebp.haunting_oil_bucket": "Haunting Oil Bucket",
+  "item.create_ebp.impure_gold_grit": "Impure Gold Grit",
+  "item.create_ebp.impure_iron_grit": "Impure Iron Grit",
+  "item.create_ebp.netherrax_heater": "Netherrax Heater",
+  "item.create_ebp.netherrax_ingot": "Netherrax Ingot",
+  "item.create_ebp.netherrax_sheet": "Netherrax Sheet"
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_ebp:block/electric_smoking_catalyst_block/block"
+    }
+  }
+}

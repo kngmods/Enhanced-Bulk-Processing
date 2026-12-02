@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "create_ebp:netherrax_ingot"
+    },
+    {
+      "item": "create_ebp:netherrax_ingot"
+    },
+    {
+      "item": "create_ebp:netherrax_ingot"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "create_ebp:hardened_netherrax_ingot"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:iron_bars"
+    },
+    "L": {
+      "item": "create:brass_sheet"
+    },
+    "H": {
+      "item": "create_ebp:netherrax_heater"
+    }
+  },
+  "pattern": [
+    "LAL",
+    "AHA",
+    "LAL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_ebp:electric_smoking_catalyst_block"
+  }
+}

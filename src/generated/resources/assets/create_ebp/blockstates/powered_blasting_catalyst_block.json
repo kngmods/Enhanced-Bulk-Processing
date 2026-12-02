@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_ebp:block/powered_blasting_catalyst_block/block"
+    }
+  }
+}

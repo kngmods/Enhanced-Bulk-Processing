@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:iron_bars"
+    },
+    "L": {
+      "item": "create:sturdy_sheet"
+    },
+    "H": {
+      "item": "minecraft:soul_sand"
+    }
+  },
+  "pattern": [
+    "LAL",
+    "AHA",
+    "LAL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_ebp:powered_haunting_catalyst_block"
+  }
+}

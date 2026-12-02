@@ -1,0 +1,9 @@
+{
+  "catalyst_whispers": {
+    "subtitle": "subtitles.create_ebp.catalyst_whispers",
+    "sounds": [
+      "minecraft:ambient/nether/soulsand_valley/voices1",
+      "minecraft:ambient/nether/soulsand_valley/voices2"
+    ]
+  }
+}
