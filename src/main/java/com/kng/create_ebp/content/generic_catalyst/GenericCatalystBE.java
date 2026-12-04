@@ -1,14 +1,18 @@
 package com.kng.create_ebp.content.generic_catalyst;
 
 import com.kng.create_ebp.medium.ICatalystMedium;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.math.VecHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -17,11 +21,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.Locale;
 
+import static com.kng.create_ebp.CreateEnhancedBulkProcessing.LOGGER;
 import static com.kng.create_ebp.content.generic_catalyst.GenericCatalystBlock.CATALYST_WORKING;
 
 
-public class GenericCatalystBE extends SmartBlockEntity {
+public class GenericCatalystBE extends SmartBlockEntity implements IHaveGoggleInformation {
     private final ICatalystMedium medium;
 
     private SimpleParticleType poweredParticle;
@@ -32,6 +38,8 @@ public class GenericCatalystBE extends SmartBlockEntity {
 
     protected float baseUsage;
     protected float usageBySpeed;
+
+    protected float lastAmount = 0;
 
 
     private int randomSoundCounter;
@@ -60,6 +68,17 @@ public class GenericCatalystBE extends SmartBlockEntity {
 
     }
 
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        String usage = String.format(Locale.ROOT, "%.2f", lastAmount);
+        LOGGER.info("{}", lastAmount);
+        CreateLang.builder()
+                .add(Component.literal("Medium Usage: ").withStyle(ChatFormatting.WHITE))
+                .add(Component.literal(usage + medium.getUnit()).withStyle(ChatFormatting.BLUE))
+                .forGoggles(tooltip, 1);
+        return true;
+    }
+
     public boolean consume(float speedMultiplier)
     {
         if(level == null || level.isClientSide()) {
@@ -77,6 +96,7 @@ public class GenericCatalystBE extends SmartBlockEntity {
 
         if(fuelConsumed)
         {
+            lastAmount = amount;
             kickWatchdog();
             if(!alreadyWorking) {
                 ((GenericCatalystBlock) getBlockState().getBlock()).getSounds().playStart(level, worldPosition);
@@ -144,11 +164,16 @@ public class GenericCatalystBE extends SmartBlockEntity {
     @Override
     public void lazyTick() {
         super.lazyTick();
+        if (level != null && !level.isClientSide) {
+            sendData();
+        }
         BlockState blockState = level.getBlockState(worldPosition);
         if(blockState.getValue(CATALYST_WORKING)) {
             spawnPoweredParticles();
             ((GenericCatalystBlock) getBlockState().getBlock()).getSounds().playWorking(level, worldPosition);
             tickRandomSound();
+        } else {
+            lastAmount = 0;
         }
         if (level == null || level.isClientSide) return;
     }
@@ -180,12 +205,14 @@ public class GenericCatalystBE extends SmartBlockEntity {
     @Override
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         getMedium().write(compound, registries, clientPacket);
+        compound.putFloat("LastAmount", lastAmount);
         super.write(compound, registries, clientPacket);
     }
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         getMedium().read(compound, registries, clientPacket);
+        lastAmount = compound.getFloat("LastAmount");
         super.read(compound, registries, clientPacket);
     }
 

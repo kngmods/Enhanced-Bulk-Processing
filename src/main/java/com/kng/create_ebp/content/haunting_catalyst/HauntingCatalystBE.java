@@ -5,9 +5,15 @@ import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBlock;
 import com.kng.create_ebp.medium.FluidMedium;
 import com.kng.create_ebp.registry.FluidRegistry;
 import com.kng.create_ebp.registry.TagRegistry;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.foundation.utility.CreateLang;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,12 +28,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
+import java.util.List;
+import java.util.Locale;
+
 import static com.kng.create_ebp.CreateEnhancedBulkProcessing.LOGGER;
 import static com.kng.create_ebp.content.generic_catalyst.GenericCatalystBlock.CATALYST_WORKING;
 
 public class HauntingCatalystBE extends GenericCatalystBE {
 
-    private float lastAmount = 0;
     private float witherUnrest = 0;
 
     public HauntingCatalystBE(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
@@ -36,8 +44,18 @@ public class HauntingCatalystBE extends GenericCatalystBE {
     }
 
     @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        int percent = Math.round(witherUnrest);
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        CreateLang.builder()
+                .add(Component.literal("Wither Unrest: ").withStyle(ChatFormatting.WHITE))
+                .add(Component.literal(percent + "%").withStyle(ChatFormatting.BLUE))
+                .forGoggles(tooltip, 1);
+        return true;
+    }
+
+    @Override
     public boolean consume(float amount) {
-        lastAmount = amount;
         return super.consume(amount);
     }
 
@@ -55,6 +73,9 @@ public class HauntingCatalystBE extends GenericCatalystBE {
 
     @Override
     public void lazyTick() {
+        if (level != null && !level.isClientSide) {
+            sendData();
+        }
         BlockState blockState = level.getBlockState(worldPosition);
         if (blockState.getValue(CATALYST_WORKING)) {
             spawnPoweredParticles();
@@ -81,9 +102,9 @@ public class HauntingCatalystBE extends GenericCatalystBE {
 
         if (blockState.getValue(CATALYST_WORKING)) {
             LOGGER.info("lastAmount: {} witherUnrest: {}", lastAmount, witherUnrest);
-            witherUnrest += lastAmount * 0.001f;
+            witherUnrest += lastAmount * 0.05f;
             playRandomWitherSound();
-            if(witherUnrest >= 1.0f) {
+            if(witherUnrest >= 100.0f) {
                 spawnWither();
                 witherUnrest = 0.0f;
             }
@@ -91,8 +112,18 @@ public class HauntingCatalystBE extends GenericCatalystBE {
                 playRandomSkeletonSound();
             }
         }
+    }
 
-        LOGGER.info("candles:{}", candles);
+    @Override
+    public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(compound, registries, clientPacket);
+        compound.putFloat("Unrest", witherUnrest);
+    }
+
+    @Override
+    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(compound, registries, clientPacket);
+        witherUnrest = compound.getFloat("Unrest");
     }
 
     void playRandomSkeletonSound() {
@@ -103,10 +134,10 @@ public class HauntingCatalystBE extends GenericCatalystBE {
     void playRandomWitherSound() {
         int random = level.random.nextInt(5);
         if(random == 1) {
-            if(witherUnrest < 0.95f) {
-                level.playSound(null, worldPosition, SoundEvents.WITHER_AMBIENT, SoundSource.BLOCKS, witherUnrest, 1.0f);
+            if(witherUnrest < 95.0f) {
+                level.playSound(null, worldPosition, SoundEvents.WITHER_AMBIENT, SoundSource.BLOCKS, witherUnrest / 100.0f, 1.0f);
             } else {
-                level.playSound(null, worldPosition, SoundEvents.WITHER_DEATH, SoundSource.BLOCKS, witherUnrest, 1.0f);
+                level.playSound(null, worldPosition, SoundEvents.WITHER_DEATH, SoundSource.BLOCKS, witherUnrest / 100.0f, 1.0f);
             }
         }
     }

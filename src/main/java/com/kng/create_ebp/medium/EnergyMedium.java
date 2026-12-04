@@ -70,4 +70,9 @@ public class EnergyMedium implements ICatalystMedium {
     public Object getHandler() {
         return energyStorage;
     }
+
+    @Override
+    public String getUnit() {
+        return "FE/t";
+    }
 }

@@ -15,6 +15,8 @@ public interface ICatalystMedium {
     void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket);
     void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket);
 
+    String getUnit();
+
     /** Obiekt do rejestracji jako capability (IFluidHandler, IItemHandler albo IEnergyStorage). */
     Object getHandler();
 }

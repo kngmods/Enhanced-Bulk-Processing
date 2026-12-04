@@ -57,4 +57,9 @@ public class FluidMedium implements ICatalystMedium {
     public Object getHandler() {
         return tank;
     }
+
+    @Override
+    public String getUnit() {
+        return "mB/t";
+    }
 }

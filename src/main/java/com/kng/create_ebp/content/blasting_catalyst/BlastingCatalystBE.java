@@ -3,13 +3,21 @@ package com.kng.create_ebp.content.blasting_catalyst;
 import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBE;
 import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBlock;
 import com.kng.create_ebp.medium.FluidMedium;
+import com.simibubi.create.foundation.utility.CreateLang;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.List;
+import java.util.Locale;
+
+import static com.kng.create_ebp.CreateEnhancedBulkProcessing.LOGGER;
 
 public class BlastingCatalystBE extends GenericCatalystBE {
 
@@ -24,6 +32,12 @@ public class BlastingCatalystBE extends GenericCatalystBE {
     public boolean consume(float amount)
     {
         return super.consume(amount);
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        return true;
     }
 
     private void contentChanged() {

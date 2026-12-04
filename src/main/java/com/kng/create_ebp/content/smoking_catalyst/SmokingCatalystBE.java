@@ -4,9 +4,12 @@ import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBE;
 import com.kng.create_ebp.medium.ItemMedium;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.List;
 
 public class SmokingCatalystBE extends GenericCatalystBE {
     public SmokingCatalystBE(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
@@ -18,6 +21,12 @@ public class SmokingCatalystBE extends GenericCatalystBE {
     public boolean consume(float amount)
     {
         return super.consume(amount);
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        return true;
     }
 
     private void contentChanged() {

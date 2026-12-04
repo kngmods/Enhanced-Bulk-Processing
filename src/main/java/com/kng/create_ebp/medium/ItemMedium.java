@@ -98,6 +98,11 @@ public class ItemMedium implements ICatalystMedium {
         return false;
     }
 
+    @Override
+    public String getUnit() {
+        return "u/t";
+    }
+
     private class FuelItemHandler extends ItemStackHandler
     {
         private final Predicate<ItemStack> validator;
