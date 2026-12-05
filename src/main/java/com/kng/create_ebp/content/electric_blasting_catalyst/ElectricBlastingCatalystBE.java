@@ -1,6 +1,7 @@
 package com.kng.create_ebp.content.electric_blasting_catalyst;
 
 import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBE;
+import com.kng.create_ebp.content.generic_catalyst.MediumConsumeResult;
 import com.kng.create_ebp.medium.EnergyMedium;
 import com.kng.create_ebp.medium.FluidMedium;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,7 @@ public class ElectricBlastingCatalystBE extends GenericCatalystBE {
     }
 
     @Override
-    public boolean consume(float amount)
+    public MediumConsumeResult consume(float amount)
     {
         return super.consume(amount);
     }

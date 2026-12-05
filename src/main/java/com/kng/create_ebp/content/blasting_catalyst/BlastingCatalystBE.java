@@ -2,6 +2,8 @@ package com.kng.create_ebp.content.blasting_catalyst;
 
 import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBE;
 import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBlock;
+import com.kng.create_ebp.content.generic_catalyst.HeatedCatalystBE;
+import com.kng.create_ebp.content.generic_catalyst.MediumConsumeResult;
 import com.kng.create_ebp.medium.FluidMedium;
 import com.simibubi.create.foundation.utility.CreateLang;
 import net.minecraft.ChatFormatting;
@@ -19,7 +21,7 @@ import java.util.Locale;
 
 import static com.kng.create_ebp.CreateEnhancedBulkProcessing.LOGGER;
 
-public class BlastingCatalystBE extends GenericCatalystBE {
+public class BlastingCatalystBE extends HeatedCatalystBE {
 
 
     public BlastingCatalystBE(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
@@ -29,7 +31,7 @@ public class BlastingCatalystBE extends GenericCatalystBE {
     }
 
     @Override
-    public boolean consume(float amount)
+    public MediumConsumeResult consume(float amount)
     {
         return super.consume(amount);
     }

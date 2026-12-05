@@ -73,7 +73,7 @@ public abstract class AirCurrentMixin {
 
         boolean changed = false;
         for (BlockPos pos : bulkmedia$catalysts) {
-            if (level.getBlockEntity(pos) instanceof GenericCatalystBE consumer && consumer.consume(speed - 2.0f))
+            if (level.getBlockEntity(pos) instanceof GenericCatalystBE consumer && consumer.consume(speed - 2.0f).stateChanged())
                 changed = true;
         }
         // Wymusza rebuild() w nastepnym ticku wentylatora, zeby segment bez medium natychmiast przestal dzialac.

@@ -1,6 +1,7 @@
 package com.kng.create_ebp.content.smoking_catalyst;
 
 import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBE;
+import com.kng.create_ebp.content.generic_catalyst.MediumConsumeResult;
 import com.kng.create_ebp.medium.ItemMedium;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,7 +19,7 @@ public class SmokingCatalystBE extends GenericCatalystBE {
     }
 
     @Override
-    public boolean consume(float amount)
+    public MediumConsumeResult consume(float amount)
     {
         return super.consume(amount);
     }

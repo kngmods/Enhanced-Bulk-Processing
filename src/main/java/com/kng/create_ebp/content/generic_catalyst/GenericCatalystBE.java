@@ -71,7 +71,6 @@ public class GenericCatalystBE extends SmartBlockEntity implements IHaveGoggleIn
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         String usage = String.format(Locale.ROOT, "%.2f", lastAmount);
-        LOGGER.info("{}", lastAmount);
         CreateLang.builder()
                 .add(Component.literal("Medium Usage: ").withStyle(ChatFormatting.WHITE))
                 .add(Component.literal(usage + medium.getUnit()).withStyle(ChatFormatting.BLUE))
@@ -79,10 +78,10 @@ public class GenericCatalystBE extends SmartBlockEntity implements IHaveGoggleIn
         return true;
     }
 
-    public boolean consume(float speedMultiplier)
+    public MediumConsumeResult consume(float speedMultiplier)
     {
         if(level == null || level.isClientSide()) {
-            return false;
+            return new MediumConsumeResult(false, false, 0.0f);
         }
         float amount = baseUsage + speedMultiplier * usageBySpeed;
 
@@ -90,7 +89,7 @@ public class GenericCatalystBE extends SmartBlockEntity implements IHaveGoggleIn
         boolean alreadyWorking = blockState.getValue(CATALYST_WORKING);
 
         if (!alreadyWorking && !medium.hasAtLeast(amount * mediumBufferTicks))
-            return false;
+            return new MediumConsumeResult(false, false, 0.0f);
         boolean fuelConsumed = medium.consume(amount);
 
 
@@ -101,15 +100,15 @@ public class GenericCatalystBE extends SmartBlockEntity implements IHaveGoggleIn
             if(!alreadyWorking) {
                 ((GenericCatalystBlock) getBlockState().getBlock()).getSounds().playStart(level, worldPosition);
                 level.setBlock(worldPosition, blockState.setValue(CATALYST_WORKING, true), 3);
-                return true;
+                return new MediumConsumeResult(true, true, amount);
             }
         }
         else if (alreadyWorking) {
             level.setBlock(worldPosition, blockState.setValue(CATALYST_WORKING, false), 3);
-            return true;
-    }
+            return new MediumConsumeResult(false, true, 0.0f);
+        }
 
-        return false;
+        return new MediumConsumeResult(true, false, amount);
     }
 
     void kickWatchdog() {

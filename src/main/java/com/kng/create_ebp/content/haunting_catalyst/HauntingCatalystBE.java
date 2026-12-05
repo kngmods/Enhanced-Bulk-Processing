@@ -2,6 +2,7 @@ package com.kng.create_ebp.content.haunting_catalyst;
 
 import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBE;
 import com.kng.create_ebp.content.generic_catalyst.GenericCatalystBlock;
+import com.kng.create_ebp.content.generic_catalyst.MediumConsumeResult;
 import com.kng.create_ebp.medium.FluidMedium;
 import com.kng.create_ebp.registry.FluidRegistry;
 import com.kng.create_ebp.registry.TagRegistry;
@@ -55,7 +56,7 @@ public class HauntingCatalystBE extends GenericCatalystBE {
     }
 
     @Override
-    public boolean consume(float amount) {
+    public MediumConsumeResult consume(float amount) {
         return super.consume(amount);
     }
 
